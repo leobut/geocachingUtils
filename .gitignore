@@ -68,5 +68,6 @@ fabric.properties
 #project specific ignores
 GeocachingUtils*.zip
 node_modules
+.pnpm-store
 build
 codeStyleConfig.xml

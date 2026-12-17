@@ -6,6 +6,10 @@
         "type": "git",
         "url": "https://github.com/leobut/geocachingUtils.git"
     },
+    "packageManager": "pnpm@10.34.10",
+    "scripts": {
+        "test": "grunt && node --test"
+    },
     "devDependencies": {
         "grunt": "1.6.3",
         "grunt-contrib-clean": "2.0.1",
@@ -15,6 +19,7 @@
         "grunt-contrib-htmlmin": "3.1.0",
         "grunt-contrib-uglify": "5.2.2",
         "grunt-json-minify": "1.1.0",
+        "jsdom": "26.1.0",
         "load-grunt-tasks": "5.1.0"
     }
 }
