@@ -1,3 +1,21 @@
+// The site may render the editor long after the page has loaded, e.g. when opening a draft
+const waitForEditor = callback => {
+    const editorExists = () => document.querySelector('div.editor-wrapper') !== null;
+
+    if (editorExists()) {
+        callback();
+        return;
+    }
+
+    const observer = new MutationObserver(() => {
+        if (editorExists()) {
+            observer.disconnect();
+            callback();
+        }
+    });
+    observer.observe(document.body, {childList: true, subtree: true});
+};
+
 const start = async () => {
     const settings = await chrome.storage.sync.get({
         automaticallyDecryptHints: 'true',
@@ -23,8 +41,8 @@ const start = async () => {
         }
     }
 
-    if (Utils.getInstance().currentPageContainsAnEditor === true) {
-        if (settings.logEditorCountWords === 'true') {
+    if (settings.logEditorCountWords === 'true') {
+        waitForEditor(() => {
             const jqueryElement = document.createElement('script');
             jqueryElement.id = 'gc-utils-jquery';
             jqueryElement.src = chrome.runtime.getURL('js/lib/jquery-3.7.1.min.js');
@@ -35,7 +53,7 @@ const start = async () => {
             scriptElement.src = chrome.runtime.getURL('js/feature/inject/editorCountWords.js');
             scriptElement.setAttribute("data-gc-translation-words", chrome.i18n.getMessage("log_editor_word_count_words"))
             document.body.appendChild(scriptElement);
-        }
+        });
     }
 }
 

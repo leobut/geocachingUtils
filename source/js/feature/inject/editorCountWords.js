@@ -7,15 +7,21 @@ const initWordCount = () => {
         return;
     }
 
-    let buttonBar = $('.rc-md-navigation > .navigation-nav.left > div.button-wrap');
-    buttonBar.append('<span class="rc-md-divider"/>')
-
     wordsDisplay = $('<span style="padding: 5px"/>')
-    buttonBar.append(wordsDisplay)
-
     translation.words = $("#gc-utils-editor-count-words").data("gc-translation-words")
 
+    displayWordCount()
     setInterval(displayWordCount, 500)
+}
+
+// The toolbar may be rendered late or again, so the display is added whenever it is missing
+const attachWordsDisplay = () => {
+    if (wordsDisplay[0].isConnected) {
+        return
+    }
+
+    let buttonBar = $('.rc-md-navigation > .navigation-nav.left > div.button-wrap').first()
+    buttonBar.append('<span class="rc-md-divider"/>').append(wordsDisplay)
 }
 
 // from http://stackoverflow.com/a/18679657/527718, but slightly improved
@@ -32,6 +38,7 @@ const countWords = s => {
 };
 
 const displayWordCount = () => {
+    attachWordsDisplay()
     let logText = $("#gc-md-editor_md").text()
     let wordCount = countWords(logText)
     wordsDisplay.text(wordCount + translation.words)

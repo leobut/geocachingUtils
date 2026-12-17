@@ -207,6 +207,36 @@ test('editor displays the word count', async t => {
     assert.equal(page.evaluate('countWords("  one \\n\\n two  ")'), 2);
 });
 
+test('editor page: word count is injected once if the editor is rendered late', async t => {
+    const page = createPage(t, '<main></main>');
+    page.run(...contentScripts);
+    await settle();
+    assert.deepEqual(injectedScripts(page), []);
+
+    page.document.querySelector('main').innerHTML = EDITOR_PAGE;
+    await settle();
+    page.document.querySelector('main').innerHTML += EDITOR_PAGE;
+    await settle();
+    assert.deepEqual(injectedScripts(page), [JQUERY, 'js/feature/inject/editorCountWords.js']);
+});
+
+test('word count survives a toolbar that is rendered late or again', async t => {
+    const page = createPage(t, '<main></main>' +
+        '<script id="gc-utils-editor-count-words" data-gc-translation-words=" words"></script>');
+    page.run(JQUERY, 'js/feature/inject/editorCountWords.js');
+    for (const text of ['one two', 'one two three']) {
+        page.document.querySelector('main').innerHTML = '<div class="rc-md-navigation visible">' +
+            '<div class="navigation-nav left"><div class="button-wrap"></div></div>' +
+            '<div class="navigation-nav right"><div class="button-wrap"></div></div></div>' +
+            '<textarea id="gc-md-editor_md">' + text + '</textarea>';
+        const expected = text.split(' ').length + ' words';
+        await waitFor(() => page.document.querySelector('.button-wrap').textContent === expected);
+        // still displayed only once after further updates
+        await new Promise(resolve => setTimeout(resolve, 1100));
+        assert.deepEqual([...page.document.querySelectorAll('.button-wrap')].map(bar => bar.textContent), [expected, '']);
+    }
+});
+
 test('settings are restored and saved as strings', async t => {
     const page = createPage(t, read('settings/settings.html'), {showFriendLogs: 'false'});
     // run before DOMContentLoaded fires, like the script tag does

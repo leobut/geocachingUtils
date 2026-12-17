@@ -3,7 +3,6 @@ const Utils = (function () {
 
     function init() {
         let currentPageIsGeocacheDetailPage = $('.CacheDetailNavigation').length > 0;
-        let currentPageContainsAnEditor = ($('div.editor-wrapper').length > 0);
 
         function createGeocachingUtilsPopup(additionalClasses = '') {
             let popup = $('<div style="position: absolute; width: 0; height: 0;">' +
@@ -18,7 +17,6 @@ const Utils = (function () {
 
         return {
             currentPageIsGeocacheDetailPage: currentPageIsGeocacheDetailPage,
-            currentPageContainsAnEditor: currentPageContainsAnEditor,
             createGeocachingUtilsPopup: createGeocachingUtilsPopup
         };
     }
