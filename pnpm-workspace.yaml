@@ -1,0 +1,3 @@
+# esbuild works without its install script
+ignoredBuiltDependencies:
+  - esbuild

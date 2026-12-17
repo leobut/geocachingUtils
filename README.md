@@ -12,14 +12,14 @@ Feel free to contribute to the code or report bugs and feature requests.
 1. Checkout this project
 2. Open command line in the root folder of the project
 3. Run `pnpm install` to install all dependencies
-4. Run `pnpm grunt` in the command line (You can find all available grunt tasks at the very end of Gruntfile.js)
+4. Run `pnpm build` to create the minified extension and the release zip, or `pnpm build:dev` for an unminified build
 5. Run `pnpm test` to build the extension and run the tests against it
 
 ## How to run this extension
 0. If you just want to use the extension, download it from here and skip all the other steps: [GeocachingUtils in Chrome Web Store](https://chrome.google.com/webstore/detail/geocaching-utils/aiddapoflafkbecobkoiakgagaijacaa)
-1. After you have run the `pnpm grunt` command, go to the extensions settings page in Google Chrome (Make sure you have enabled the developer mode in the extension settings of Google Chrome)
+1. After you have run `pnpm build` or `pnpm build:dev`, go to the extensions settings page in Google Chrome (Make sure you have enabled the developer mode in the extension settings of Google Chrome)
 2. Click the "Load unpacked extension..." button
-3. Select the "build" folder (it's only available after you ran the `pnpm grunt build` command) of this project
+3. Select the "build" folder of this project
 4. Navigate to geocaching.com and enjoy
 
 # Release History

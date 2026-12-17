@@ -8,18 +8,13 @@
     },
     "packageManager": "pnpm@10.34.10",
     "scripts": {
-        "test": "grunt && node --test"
+        "build": "node build.mjs",
+        "build:dev": "node build.mjs --dev",
+        "test": "pnpm build && node --test"
     },
     "devDependencies": {
-        "grunt": "1.6.3",
-        "grunt-contrib-clean": "2.0.1",
-        "grunt-contrib-compress": "2.0.0",
-        "grunt-contrib-copy": "1.0.0",
-        "grunt-contrib-cssmin": "5.0.0",
-        "grunt-contrib-htmlmin": "3.1.0",
-        "grunt-contrib-uglify": "5.2.2",
-        "grunt-json-minify": "1.1.0",
-        "jsdom": "26.1.0",
-        "load-grunt-tasks": "5.1.0"
+        "esbuild": "0.28.2",
+        "fflate": "0.8.4",
+        "jsdom": "26.1.0"
     }
 }

@@ -5,12 +5,7 @@ const Utils = (function () {
         let currentPageIsGeocacheDetailPage = $('.CacheDetailNavigation').length > 0;
         let currentPageContainsAnEditor = ($('div.editor-wrapper').length > 0);
 
-        function createGeocachingUtilsPopup(additionalClasses) {
-            // remove this if statement and add the default value to the parameter as soon as uglify can handle es6
-            if (additionalClasses === undefined) {
-                additionalClasses = '';
-            }
-
+        function createGeocachingUtilsPopup(additionalClasses = '') {
             let popup = $('<div style="position: absolute; width: 0; height: 0;">' +
                 '<div class="geocachingUtilsPopup ' + additionalClasses + '"/>' +
                 '</div>');
