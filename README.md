@@ -8,7 +8,7 @@ Feel free to contribute to the code or report bugs and feature requests.
 [![Node.js CI](https://github.com/ControlTheBit/geocachingUtils/actions/workflows/node.js.yml/badge.svg)](https://github.com/ControlTheBit/geocachingUtils/actions/workflows/node.js.yml) ![Known Vulnerabilities](https://snyk.io/test/github/ControlTheBit/geocachingUtils/badge.svg)
 
 ## How to set up the project locally
-0. Install Node.js LTS and [pnpm](https://pnpm.io/installation)
+0. Install Node.js 24 and [pnpm](https://pnpm.io/installation)
 1. Checkout this project
 2. Open command line in the root folder of the project
 3. Run `pnpm install` to install all dependencies

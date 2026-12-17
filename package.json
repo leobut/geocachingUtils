@@ -7,6 +7,9 @@
         "url": "https://github.com/leobut/geocachingUtils.git"
     },
     "packageManager": "pnpm@10.34.10",
+    "engines": {
+        "node": ">=24"
+    },
     "scripts": {
         "build": "node build.mjs",
         "build:dev": "node build.mjs --dev",
