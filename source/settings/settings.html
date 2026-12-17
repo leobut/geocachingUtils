@@ -2,6 +2,8 @@
 <html>
 
 <head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>
         GeocachingUtils
     </title>
@@ -9,34 +11,47 @@
 </head>
 
 <body>
-<div id='centeredContainer' class='round'>
-    <h1><img src='../img/appIcon/appIcon26.png'><span id='settings_main_title'></span><img
-            src='../img/appIcon/appIcon26.png'></h1>
-    <div class='round'>
+<main id='centeredContainer'>
+    <header>
+        <img src='../img/appIcon/appIcon48.png' alt=''>
+        <h1 id='settings_main_title'></h1>
+    </header>
+
+    <section>
         <h2 id='settings_detail_page_title'></h2>
-        <div>
-            <input id='show_friend_logs' type='checkbox'> <span id='settings_detail_page_show_friend_logs'></span>
+        <div class='card'>
+            <label class='setting'>
+                <span id='settings_detail_page_show_friend_logs'></span>
+                <input id='show_friend_logs' class='switch' type='checkbox'>
+            </label>
+            <label class='setting'>
+                <span id='settings_detail_page_decrypt_hints'></span>
+                <input id='automatically_decrypt_hints' class='switch' type='checkbox'>
+            </label>
         </div>
-        <div>
-            <input id='automatically_decrypt_hints' type='checkbox'> <span
-                id='settings_detail_page_decrypt_hints'></span>
-        </div>
-    </div>
-    <div class='round'>
+    </section>
+
+    <section>
         <h2 id='settings_log_editor_main_title'></h2>
-        <div>
-            <input id='log_editor_count_words' type='checkbox'> <span id='settings_log_editor_count_words'></span>
+        <div class='card'>
+            <label class='setting'>
+                <span id='settings_log_editor_count_words'></span>
+                <input id='log_editor_count_words' class='switch' type='checkbox'>
+            </label>
         </div>
+    </section>
+
+    <div id='controlsContainer'>
+        <span id='statusDisplay' role='status'></span>
+        <button id='saveButton' type='button'></button>
     </div>
-    <div id='controlsContainer' class='round'>
-        <span id='statusDisplay'></span>
-        <button id='saveButton'></button>
-    </div>
-    <span id='githubHint'><span id='settings_footnote'></span>
+
+    <footer id='githubHint'>
+        <span id='settings_footnote'></span>
         <a href='https://github.com/leobut/geocachingUtils' target='_blank'><img
-                src='../img/settings/github16.png'>GitHub</a>
-        </span>
-</div>
+                src='../img/settings/github16.png' alt=''>GitHub</a>
+    </footer>
+</main>
 
 <script src='./settings.js'></script>
 </body>

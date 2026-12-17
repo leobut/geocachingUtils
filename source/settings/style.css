@@ -1,97 +1,186 @@
 :root {
-  --color-brown: #594a42;
-  --color-beige: #e3ddc2;
-  --color-beige-light: #fbfaf3;
-  --color-green: #4b8f29;
-  --color-green-light: #77b55a;
-  --color-green-dark: #3e7327;
-  --color-green-dark-medium: #5b8a3c;
-  --color-white: #fff;
+    color-scheme: light dark;
+    --color-background: #f3efe2;
+    --color-card: #fffefa;
+    --color-border: #e0d9c3;
+    --color-hover: #f8f5ea;
+    --color-text: #43372f;
+    --color-text-muted: #75665b;
+    --color-switch-off: #94897d;
+    --color-green: #3f7a24;
+    --color-green-hover: #336519;
+    --color-green-text: #3f7a24;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-background: #211d1a;
+        --color-card: #2d2824;
+        --color-border: #453d36;
+        --color-hover: #37312c;
+        --color-text: #f0eae0;
+        --color-text-muted: #b5a99b;
+        --color-switch-off: #80766c;
+        --color-green: #4b8f29;
+        --color-green-hover: #3f7a24;
+        --color-green-text: #8fce6f;
+    }
+
+    #githubHint img {
+        filter: invert(1);
+    }
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
-  color: var(--color-brown);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 90%;
-}
-
-body h1 {
-  margin: 0.2em 0;
-  text-align: center;
-}
-
-body h1 > span {
-  vertical-align: text-bottom;
-}
-
-body .round {
-  border-radius: 3px;
-}
-
-body .round h2 {
-  margin: 0.2em 0;
-}
-
-body .round > div {
-  padding-bottom: 10px;
-}
-
-body .round > div > span {
-  vertical-align: middle;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: system-ui, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0;
 }
 
 #centeredContainer {
-  background-color: var(--color-beige);
-  margin: auto;
-  padding: 14px;
-  width: 600px;
+    margin: 0 auto;
+    max-width: 600px;
+    padding: 40px 20px;
 }
 
-#centeredContainer > div {
-  background-color: var(--color-beige-light);
-  margin-top: 14px;
-  padding: 1em;
+header {
+    align-items: center;
+    display: flex;
+    gap: 14px;
+}
+
+h1 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+h2 {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    margin: 28px 4px 8px;
+}
+
+.card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.setting {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 14px 16px;
+}
+
+.setting + .setting {
+    border-top: 1px solid var(--color-border);
+}
+
+.setting:hover {
+    background-color: var(--color-hover);
+}
+
+.switch {
+    appearance: none;
+    background-color: var(--color-switch-off);
+    border-radius: 12px;
+    cursor: pointer;
+    flex: none;
+    height: 24px;
+    margin: 0;
+    position: relative;
+    transition: background-color 0.15s;
+    width: 42px;
+}
+
+.switch::before {
+    background-color: #fff;
+    border-radius: 50%;
+    content: '';
+    height: 18px;
+    left: 3px;
+    position: absolute;
+    top: 3px;
+    transition: transform 0.15s;
+    width: 18px;
+}
+
+.switch:checked {
+    background-color: var(--color-green);
+}
+
+.switch:checked::before {
+    transform: translateX(18px);
 }
 
 #controlsContainer {
-  text-align: right;
+    align-items: center;
+    display: flex;
+    gap: 14px;
+    justify-content: flex-end;
+    margin-top: 24px;
 }
 
-#controlsContainer > span {
-  margin-right: 10px;
+#statusDisplay {
+    color: var(--color-green-text);
+    font-weight: 600;
 }
 
 #saveButton {
-  background: linear-gradient(to bottom, var(--color-green-light) 5%, var(--color-green-light) 100%);
-  background-color: var(--color-green-light);
-  border: 1px solid var(--color-green);
-  border-radius: 3px;
-  box-shadow: 0 10px 14px -7px var(--color-green-dark);
-  color: var(--color-white);
-  cursor: pointer;
-  display: inline-block;
-  font-family: Arial;
-  font-size: 16px;
-  font-weight: bold;
-  padding: 6px 16px;
-  text-decoration: none;
-  text-shadow: 0 1px 0 var(--color-green-dark-medium);
+    background-color: var(--color-green);
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 22px;
 }
 
 #saveButton:hover {
-  background: linear-gradient(to bottom, var(--color-green-light) 5%, var(--color-green-light) 100%);
-  background-color: var(--color-green-light);
+    background-color: var(--color-green-hover);
 }
 
-#saveButton:active {
-  position: relative;
-  top: 1px;
+.switch:focus-visible,
+#saveButton:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--color-green-text);
+    outline-offset: 2px;
 }
 
 #githubHint {
-  font-size: 70%;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 13px;
+    margin-top: 32px;
+    padding-top: 14px;
+}
+
+#githubHint a {
+    color: inherit;
+    white-space: nowrap;
 }
 
 #githubHint img {
-  vertical-align: text-bottom;
+    margin: 0 4px;
+    vertical-align: text-bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .switch,
+    .switch::before {
+        transition: none;
+    }
 }
