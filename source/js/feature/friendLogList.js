@@ -6,6 +6,7 @@ const runFriendLogListFeature = function () {
     resultDisplay.append(friendLogList);
 
     let tokenLoadingAttempts = 0;
+    let loadedLogs = [];
     setTimeout(loadUserToken, 100);
 
     function loadUserToken() {
@@ -46,12 +47,13 @@ const runFriendLogListFeature = function () {
                 loadingDone();
                 friendLogList.text(chrome.i18n.getMessage('friend_log_list_error'));
             } else {
+                loadedLogs = loadedLogs.concat(response.data);
                 if (response.pageInfo.idx < response.pageInfo.totalPages) {
                     // load more friend logs if there are pages left
                     loadFriendLogs(++page, userToken);
                 } else {
                     loadingDone();
-                    addDomElementsBasedOnResponse(response.data);
+                    addDomElementsBasedOnResponse(loadedLogs);
                 }
             }
         });
